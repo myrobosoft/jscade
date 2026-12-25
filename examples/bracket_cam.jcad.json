@@ -1,0 +1,6 @@
+{"format":"jcad/0.1","name":"Bracket CAM","params":{"w":40,"h":25,"t":10},
+"parts":{"bracket":{"type":"sketch_extrude","points":{"a":[0,0],"b":[38,3],"c":[35,22],"d":[2,20]},"lines":[["a","b"],["b","c"],["c","d"],["d","a"]],
+"constraints":[["fix","a"],["horizontal","a","b"],["vertical","b","c"],["horizontal","c","d"],["vertical","d","a"],["distance","a","b","=w"],["distance","b","c","=h"]],"depth":"=t"},
+"shaft":{"type":"turned","profile":[[0,4],[10,4],[10,5],[50,5],[50,4],[60,4]]}},
+"assembly":[{"id":"BR","part":"bracket","color":"#27ae60"},{"id":"SH","part":"shaft","pos":[60,0,0],"color":"#95a5a6"}],
+"cam":[{"op":"contour","part":"bracket","tool":6,"ap":2,"side":"outside"},{"op":"pocket","part":"bracket","tool":6,"depth":4,"ap":2},{"op":"lathe","part":"shaft","ap":1,"rpm":1200}]}

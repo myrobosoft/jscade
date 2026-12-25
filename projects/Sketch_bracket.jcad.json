@@ -1,0 +1,121 @@
+{
+ "format": "jcad/0.1",
+ "name": "Sketch bracket",
+ "params": {
+  "w": 40,
+  "h": 25,
+  "t": 10
+ },
+ "parts": {
+  "s": {
+   "type": "sketch_extrude",
+   "points": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     40,
+     0
+    ],
+    "c": [
+     40,
+     25
+    ],
+    "d": [
+     0,
+     25
+    ]
+   },
+   "lines": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "c",
+     "d"
+    ],
+    [
+     "d",
+     "a"
+    ]
+   ],
+   "constraints": [
+    [
+     "fix",
+     "a"
+    ],
+    [
+     "horizontal",
+     "a",
+     "b"
+    ],
+    [
+     "vertical",
+     "b",
+     "c"
+    ],
+    [
+     "horizontal",
+     "c",
+     "d"
+    ],
+    [
+     "vertical",
+     "d",
+     "a"
+    ],
+    [
+     "distance",
+     "a",
+     "b",
+     "=w"
+    ],
+    [
+     "distance",
+     "b",
+     "c",
+     "=h"
+    ]
+   ],
+   "depth": "=t",
+   "fillets": [
+    {
+     "p": "b",
+     "r": 3
+    },
+    {
+     "p": "d",
+     "r": 3
+    },
+    {
+     "p": "c",
+     "r": 3
+    }
+   ],
+   "chamfers": [
+    {
+     "p": "a",
+     "d": 3
+    }
+   ]
+  }
+ },
+ "assembly": [
+  {
+   "id": "S",
+   "part": "s",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "color": "#27ae60"
+  }
+ ]
+}

@@ -1,0 +1,441 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://jcad.dev/schema/0.1.json",
+ "title": "JCAD document",
+ "type": "object",
+ "required": [
+  "format",
+  "parts",
+  "assembly"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "num": {
+   "oneOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "string",
+     "pattern": "^="
+    }
+   ]
+  },
+  "vec3": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 3,
+   "items": {
+    "$ref": "#/$defs/num"
+   }
+  },
+  "part": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "box",
+      "cylinder",
+      "spur_gear",
+      "turned",
+      "bearing",
+      "sketch_extrude",
+      "std",
+      "hex_nut",
+      "boolean",
+      "sphere",
+      "cone",
+      "torus",
+      "prism",
+      "stl"
+     ]
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "box"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "size"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "cylinder"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "r",
+       "h"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "spur_gear"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "module",
+       "teeth",
+       "width"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "turned"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "profile"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "bearing"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "id",
+       "od",
+       "w"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "sketch_extrude"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "points",
+       "lines",
+       "constraints",
+       "depth"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "std"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "std",
+       "size"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "hex_nut"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "s",
+       "h",
+       "hole"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "boolean"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "op",
+       "base",
+       "tools"
+      ],
+      "properties": {
+       "op": {
+        "enum": [
+         "cut",
+         "union",
+         "intersect"
+        ]
+       },
+       "base": {
+        "type": "string"
+       },
+       "tools": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "part"
+         ],
+         "properties": {
+          "part": {
+           "type": "string"
+          },
+          "pos": {
+           "$ref": "#/$defs/vec3"
+          },
+          "rot": {
+           "$ref": "#/$defs/vec3"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "sphere"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "r"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "cone"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "r1",
+       "r2",
+       "h"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "torus"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "R",
+       "r"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "prism"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "n",
+       "r",
+       "h"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "stl"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "file"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "properties": {
+  "format": {
+   "pattern": "^jcad/0\\.1$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/num"
+   }
+  },
+  "parts": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/part"
+   }
+  },
+  "assembly": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "part"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "part": {
+      "type": "string"
+     },
+     "pos": {
+      "$ref": "#/$defs/vec3"
+     },
+     "rot": {
+      "$ref": "#/$defs/vec3"
+     },
+     "color": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "animations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "target",
+     "rpm"
+    ],
+    "properties": {
+     "target": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rpm": {
+      "$ref": "#/$defs/num"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "cam": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "op",
+     "part"
+    ],
+    "properties": {
+     "op": {
+      "enum": [
+       "lathe",
+       "contour",
+       "pocket"
+      ]
+     },
+     "part": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "print": {
+   "type": "object"
+  },
+  "post": {
+   "oneOf": [
+    {
+     "enum": [
+      "generic",
+      "grbl",
+      "mach3",
+      "linuxcnc",
+      "fanuc"
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "dialect": {
+       "enum": [
+        "generic",
+        "grbl",
+        "mach3",
+        "linuxcnc",
+        "fanuc"
+       ]
+      },
+      "program": {
+       "type": "integer"
+      },
+      "number": {
+       "type": "boolean"
+      }
+     }
+    }
+   ]
+  },
+  "sim": {
+   "type": "object"
+  },
+  "dyn": {
+   "type": "object"
+  }
+ }
+}

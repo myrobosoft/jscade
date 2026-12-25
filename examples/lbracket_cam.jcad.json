@@ -1,0 +1,6 @@
+{"format":"jcad/0.1","name":"L bracket CAM","params":{},
+"parts":{"lb":{"type":"sketch_extrude","points":{"a":[0,0],"b":[40,0],"c":[40,15],"d":[15,15],"e":[15,30],"f":[0,30],"m":[7.5,34],"k":[7.5,10]},
+"lines":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f","m"],["f","a"]],"circles":[{"c":"k","r":3}],
+"constraints":[["fix","a"],["horizontal","a","b"],["vertical","b","c"],["horizontal","c","d"],["vertical","d","e"],["horizontal","e","f"],["vertical","f","a"],["distance","a","b",40],["distance","b","c",15],["distance","d","e",15],["distance","e","f",15],["distance","f","a",30]],"depth":8}},
+"assembly":[{"id":"L","part":"lb","color":"#8e44ad"}],
+"cam":[{"op":"pocket","part":"lb","tool":4,"depth":3,"ap":1.5},{"op":"contour","part":"lb","tool":4,"ap":2}]}

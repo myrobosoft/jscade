@@ -1,0 +1,207 @@
+{
+ "format": "jcad/0.1",
+ "name": "Gearbox",
+ "params": {
+  "m": 2,
+  "z1": 16,
+  "z2": 32,
+  "w": 12,
+  "rpm": 60
+ },
+ "parts": {
+  "gear1": {
+   "type": "spur_gear",
+   "module": "=m",
+   "teeth": "=z1",
+   "width": "=w",
+   "bore": 8
+  },
+  "gear2": {
+   "type": "spur_gear",
+   "module": "=m",
+   "teeth": "=z2",
+   "width": "=w",
+   "bore": 8
+  },
+  "shaft": {
+   "type": "turned",
+   "profile": [
+    [
+     0,
+     4
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     50,
+     5
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     60,
+     4
+    ]
+   ]
+  },
+  "plate": {
+   "type": "box",
+   "size": [
+    100,
+    50,
+    6
+   ]
+  },
+  "bearing": {
+   "type": "std",
+   "std": "bearing",
+   "size": "608"
+  }
+ },
+ "assembly": [
+  {
+   "id": "A",
+   "part": "gear1",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "color": "#c0392b"
+  },
+  {
+   "id": "B",
+   "part": "gear2",
+   "pos": [
+    "=m*(z1+z2)/2",
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    "=180/z2*(1-z2%2)"
+   ],
+   "color": "#2980b9"
+  },
+  {
+   "id": "S1",
+   "part": "shaft",
+   "pos": [
+    0,
+    0,
+    -24
+   ],
+   "color": "#95a5a6"
+  },
+  {
+   "id": "S2",
+   "part": "shaft",
+   "pos": [
+    "=m*(z1+z2)/2",
+    0,
+    -24
+   ],
+   "color": "#95a5a6"
+  },
+  {
+   "id": "P",
+   "part": "plate",
+   "pos": [
+    "=m*(z1+z2)/4",
+    0,
+    -30
+   ],
+   "color": "#7f8c8d"
+  },
+  {
+   "id": "R1",
+   "part": "bearing",
+   "pos": [
+    0,
+    0,
+    -23.5
+   ],
+   "color": "#2c3e50"
+  },
+  {
+   "id": "R2",
+   "part": "bearing",
+   "pos": [
+    "=m*(z1+z2)/2",
+    0,
+    -23.5
+   ],
+   "color": "#2c3e50"
+  },
+  {
+   "id": "R3",
+   "part": "bearing",
+   "pos": [
+    0,
+    0,
+    32
+   ],
+   "color": "#2c3e50"
+  },
+  {
+   "id": "R4",
+   "part": "bearing",
+   "pos": [
+    "=m*(z1+z2)/2",
+    0,
+    32
+   ],
+   "color": "#2c3e50"
+  },
+  {
+   "id": "P2",
+   "part": "plate",
+   "pos": [
+    "=m*(z1+z2)/4",
+    0,
+    38.5
+   ],
+   "color": "#7f8c8d"
+  }
+ ],
+ "sim": {
+  "input": "A",
+  "torque": 2,
+  "material": "Steel"
+ },
+ "dyn": {
+  "stall_torque": 0.5,
+  "no_load_rpm": 3000,
+  "load_gear": "B",
+  "load_torque": 0.3,
+  "motor_inertia": 1,
+  "load_inertia": 20,
+  "friction": 0.002,
+  "t_end": 1.5
+ },
+ "animations": [
+  {
+   "target": [
+    "A",
+    "S1"
+   ],
+   "rpm": "=rpm"
+  },
+  {
+   "target": [
+    "B",
+    "S2"
+   ],
+   "rpm": "=-rpm*z1/z2"
+  }
+ ]
+}

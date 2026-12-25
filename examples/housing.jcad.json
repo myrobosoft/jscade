@@ -1,0 +1,7 @@
+{"format":"jcad/0.1","name":"Plate with holes","params":{"hx":15,"hy":10},
+"parts":{"plate":{"type":"box","size":[60,40,8]},"hole":{"type":"cylinder","r":3.3,"h":12},
+"plate_h":{"type":"boolean","op":"cut","base":"plate","tools":[{"part":"hole","pos":["=hx","=hy",0]},{"part":"hole","pos":["=-hx","=hy",0]},{"part":"hole","pos":["=hx","=-hy",0]},{"part":"hole","pos":["=-hx","=-hy",0]}]},
+"bolt":{"type":"std","std":"ISO4762","size":"M6","length":20},"washer":{"type":"std","std":"ISO7089","size":"M6"},"nut":{"type":"std","std":"ISO4032","size":"M6"}},
+"assembly":[{"id":"P","part":"plate_h","pos":[0,0,-4],"color":"#7f8c8d"},
+{"id":"W","part":"washer","pos":["=hx","=hy",0.8],"color":"#bdc3c7"},{"id":"B","part":"bolt","pos":["=hx","=hy",1.6],"color":"#34495e"},
+{"id":"N","part":"nut","pos":["=hx","=hy",-10.6],"color":"#c0392b"}]}
