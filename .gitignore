@@ -6,3 +6,4 @@ run.sh
 __pycache__/
 *.pyc
 *.pyo
+tests/jcad-update28.zip
